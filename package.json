@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prepare": "husky",
     "dev": "pnpm --parallel --filter web --filter api run dev",
     "dev:front": "pnpm --filter web dev",
     "dev:back": "pnpm --filter api start:dev",
+    "test": "pnpm --recursive --if-present run test",
     "lint": "pnpm --parallel --filter web --filter api run lint",
     "lint:front": "pnpm --filter web lint",
     "lint:back": "pnpm --filter api lint"
@@ -14,5 +16,19 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.0",
+    "@commitlint/config-conventional": "^21.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "17.0.8"
+  },
+  "lint-staged": {
+    "apps/api/**/*.ts": [
+      "pnpm --filter api exec eslint --fix"
+    ],
+    "apps/web/**/*.{ts,tsx}": [
+      "pnpm --filter web exec eslint --fix"
+    ]
+  }
 }

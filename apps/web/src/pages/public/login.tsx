@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate, type Location } from "react-router-dom";
 import {
+  AlertToast,
   LoginScreen,
   type LoginScreenSubmitData,
 } from "@hgf-projects/hgf-design-system";
@@ -50,14 +51,15 @@ export default function LoginPage() {
 
   return (
     <div className="w-full h-full">
-      {error && (
-        <p
-          role="alert"
-          className="mx-auto mt-4 w-fit rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700"
-        >
-          {error}
-        </p>
-      )}
+      <AlertToast
+        isOpen={error !== null}
+        onClose={() => setError(null)}
+        type="danger"
+        position="top-right"
+        title="Não foi possível entrar"
+        message={error}
+        duration={6000}
+      />
       <LoginScreen
         appName="template_code"
         usernameLabel="E-mail"
